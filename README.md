@@ -2,20 +2,17 @@
 
 Aplikasi desktop Java Swing untuk mengelola jadwal perkuliahan Universitas Pamulang.
 
-## Unduh dan uji
+## Unduh Windows
 
-Unduh paket **Java 17** dari [GitHub Releases](https://github.com/zaki21-rgb/manajemenjadwal/releases/latest) dengan nama `ManajemenJadwalKuliah-v1.0.0-Java17.zip`.
+Unduh **ManajemenJadwalKuliah-v1.0.1-Windows-x64.zip** dari [rilis terbaru](https://github.com/zaki21-rgb/manajemenjadwal/releases/latest). Paket Windows menyertakan Java Runtime, jadi Java tidak perlu dipasang.
 
-Persyaratan: Java 17 atau lebih baru dan MySQL lokal (misalnya XAMPP).
+**XAMPP/MySQL masih diperlukan** karena aplikasi menggunakan server database lokal.
 
-1. Ekstrak seluruh isi ZIP.
-2. Nyalakan MySQL di XAMPP.
-3. Impor `database.sql` melalui phpMyAdmin.
-4. Jalankan `dist/ManajemenJadwalKuliah.jar` (di Windows: `java -jar dist/ManajemenJadwalKuliah.jar`).
-5. Pilih **Buat Akun**, daftarkan nama dan NIM, lalu login. NIM dipakai sebagai password.
-6. Uji fitur CRUD dan laporan di dalam aplikasi.
-
-Koneksi standar: `localhost:3306`, user `root`, password kosong. Petunjuk lengkap ada di dalam ZIP.
+1. Ekstrak seluruh ZIP ke folder biasa.
+2. Pasang XAMPP jika belum ada, lalu Start MySQL.
+3. Impor `database.sql` dari ZIP melalui phpMyAdmin.
+4. Buka folder `ManajemenJadwalKuliah` dan jalankan `ManajemenJadwalKuliah.exe`. Biarkan folder `app` dan `runtime` tetap bersama EXE.
+5. Tekan **Buat Akun**, daftarkan nama dan NIM, lalu login. NIM dipakai sebagai password.
 
 ## Fitur
 
@@ -23,11 +20,10 @@ Koneksi standar: `localhost:3306`, user `root`, password kosong. Petunjuk lengka
 - Dashboard akademik
 - CRUD jadwal, dosen, mata kuliah, dan ruangan
 - Filter, pencarian, dan validasi bentrok jadwal
-- Preview, cetak, ekspor PDF JasperReports, dan ekspor CSV
-- Source JFrame Form Matisse (.java dan .form) ada di paket project NetBeans Java with Ant lokal; paket rilis ini menyediakan JAR siap uji beserta dependensi dan SQL.
+- Pratinjau, cetak, ekspor PDF JasperReports, dan ekspor CSV
 
-## Pemeriksaan rilis
+## Pengujian
 
-Build Ant berhasil dengan JDK 17. Dua puluh uji integrasi lulus pada database uji terpisah, termasuk login, CRUD, konflik jadwal, filter laporan, dan ekspor PDF/CSV. Semua 9 file form Matisse tervalidasi.
+Build Ant berhasil dengan JDK 17. Dua puluh uji integrasi lulus pada database sementara, termasuk daftar/login, CRUD, validasi bentrok, filter laporan, dan ekspor PDF/CSV. Sembilan file form Matisse tervalidasi. Database uji dihapus setelah pengujian.
 
-Paket rilis menyediakan JAR lintas platform dan membutuhkan Java 17. EXE Windows mandiri belum tersedia.
+ZIP Windows menyertakan Java Runtime. MySQL tetap perlu dipasang dan dijalankan di komputer penguji.
